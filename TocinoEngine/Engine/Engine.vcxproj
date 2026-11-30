@@ -200,6 +200,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="include\rendering\DepthStencilView.cpp" />
+    <ClCompile Include="include\rendering\RenderTargetView.cpp" />
     <ClCompile Include="source\Engine.cpp" />
     <ClCompile Include="source\rendering\Buffer.cpp" />
     <ClCompile Include="source\rendering\Device.cpp" />
