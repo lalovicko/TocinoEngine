@@ -68,6 +68,15 @@
     <ClInclude Include="include\rendering\Texture2D.h">
       <Filter>Archivos de encabezado\rendering</Filter>
     </ClInclude>
+    <ClInclude Include="include\rendering\RenderTargetView.h">
+      <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rendering\DepthStencilView.h">
+      <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rendering\RasterizerState.h">
+      <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\bin\Shaders\Triangle.hlsl">
