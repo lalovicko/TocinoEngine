@@ -1,24 +1,50 @@
+/**
+ * @file DeviceContext.h
+ * @brief Declaración del envoltorio de @c ID3D11DeviceContext.
+ * @details Expone operaciones habituales del pipeline de Direct3D 11 y administra
+ *          la referencia COM del contexto inmediato.
+ */
 #pragma once
 #include "Engine/Prerequisites.h"
 
+ /**
+  * @class DeviceContext
+  * @brief Encapsula el contexto inmediato de Direct3D 11 (@c ID3D11DeviceContext).
+  * @details Proporciona métodos de conveniencia para limpiar destinos, configurar el
+  *          pipeline, actualizar recursos y emitir llamadas de dibujo.
+  */
 class
 	DeviceContext {
 public:
+	/** @brief Construye el envoltorio sin un contexto asociado. */
 	DeviceContext() = default;
+
+	/** @brief Limpia y libera el contexto asociado. */
 	~DeviceContext();
 
+	/**
+	 * @brief Punto de inicialización del contexto.
+	 * @note En la implementación proporcionada no existe una definición de este método;
+	 *       el contexto se recibe mediante @c getDeviceContextAddress() al crear el dispositivo.
+	 */
 	void
 		init();
 
+	/** @brief Limpia el estado del contexto y libera su referencia COM. */
 	void
 		destroy();
 
+	/** @brief Obtiene el puntero al contexto inmediato sin transferir su propiedad. */
 	ID3D11DeviceContext*
 		getDeviceContext() const noexcept
 	{
 		return m_deviceContext;
 	}
 
+	/**
+	 * @brief Obtiene la dirección del puntero interno para funciones COM de salida.
+	 * @return Dirección de @c m_deviceContext.
+	 */
 	ID3D11DeviceContext**
 		getDeviceContextAddress() noexcept
 	{
@@ -26,27 +52,28 @@ public:
 	}
 
 	/**
-		* @brief Returns a reference to the ID3D11DeviceContext. Throws an error if the device context is not initialized.
-		* @return A reference to the ID3D11DeviceContext.
+		* @brief Devuelve una referencia al contexto inmediato.
+		* @pre El contexto debe estar inicializado; si el puntero es nulo se registra un error, pero no se lanza una excepción.
+		* @return Referencia a la interfaz @c ID3D11DeviceContext.
 		*/
 	ID3D11DeviceContext&
 		requireContext() const noexcept;
 
 	/**
-		* @brief Clears the render target view with the specified color.
-		* @param pRenderTargetView A pointer to the render target view to clear.
-		* @param colorRGBA An array of four floats representing the RGBA color to clear with.
+		* @brief Limpia la vista de destino de renderizado con el color indicado.
+		* @param pRenderTargetView Vista de destino que se limpiará.
+		* @param colorRGBA Arreglo de cuatro valores flotantes en orden RGBA.
 		*/
 	void
 		ClearRenderTargetView(ID3D11RenderTargetView* pRenderTargetView,
 			const float colorRGBA[4]) noexcept;
 
 	/**
-		* @brief Clears the depth-stencil view with the specified depth and stencil values.
-		* @param pDepthStencilView A pointer to the depth-stencil view to clear.
-		* @param clearFlags Flags indicating which parts of the depth-stencil view to clear (D3D11_CLEAR_DEPTH, D3D11_CLEAR_STENCIL).
-		* @param depth The depth value to clear to (typically between 0.0f and 1.0f).
-		* @param stencil The stencil value to clear to (typically between 0 and 255).
+		* @brief Limpia la vista de profundidad/stencil con los valores indicados.
+		* @param pDepthStencilView Vista de profundidad/stencil que se limpiará.
+		* @param clearFlags Banderas que indican si se limpia profundidad, stencil o ambos.
+		* @param depth Valor de profundidad de limpieza (normalmente entre 0.0 y 1.0).
+		* @param stencil Valor de stencil de limpieza.
 		*/
 	void
 		ClearDepthStencilView(ID3D11DepthStencilView* pDepthStencilView,
@@ -55,10 +82,10 @@ public:
 			unsigned int stencil) noexcept;
 
 	/**
-		* @brief Sets the render targets for the output-merger stage.
-		* @param NumViews The number of render target views to set.
-		* @param ppRenderTargetViews A pointer to an array of render target view pointers.
-		* @param pDepthStencilView A pointer to the depth-stencil view to set (can be nullptr if not used).
+		* @brief Establece los destinos de renderizado de la etapa Output-Merger.
+		* @param numViews Cantidad de vistas de destino.
+		* @param ppRenderTargetViews Arreglo de punteros a vistas de destino.
+		* @param pDepthStencilView Vista de profundidad/stencil; puede ser @c nullptr.
 		*/
 	void
 		OMSetRenderTargets(unsigned int numViews,
@@ -66,19 +93,19 @@ public:
 			ID3D11DepthStencilView* pDepthStencilView) noexcept;
 
 	/**
-	  * @brief Sets the viewports for the rasterizer stage.
-	  * @param NumViewports The number of viewports to set.
-	  * @param pViewports A pointer to an array of D3D11_VIEWPORT structures that describe the viewports.
+	  * @brief Establece las áreas de visualización (viewports) del rasterizador.
+	  * @param numViewports Cantidad de viewports.
+	  * @param pViewports Arreglo de estructuras @c D3D11_VIEWPORT.
 	  */
 	void
 		RSSetViewports(unsigned int numViewports,
 			const D3D11_VIEWPORT* pViewports) noexcept;
 
 	/**
-		* @brief Sets the shader resources for the pixel-shader stage.
-		* @param StartSlot The first slot to set.
-		* @param NumViews The number of shader resource views to set.
-		* @param ppShaderResourceViews A pointer to an array of shader resource view pointers.
+		* @brief Asigna recursos de shader a la etapa Pixel Shader.
+		* @param StartSlot Primer slot que se actualizará.
+		* @param NumViews Cantidad de vistas de recursos.
+		* @param ppShaderResourceViews Arreglo de punteros a vistas de recursos de shader.
 		*/
 	void
 		PSSetShaderResources(unsigned int StartSlot,
@@ -86,33 +113,33 @@ public:
 			ID3D11ShaderResourceView* const* ppShaderResourceViews);
 
 	/**
-		* @brief Sets the rasterizer state for the rasterizer stage.
-		* @param pRasterizerState A pointer to the ID3D11RasterizerState interface that describes the rasterizer state.
+		* @brief Establece el estado del rasterizador.
+		* @param pRasterizerState Estado de rasterizado que se aplicará.
 		*/
 	void
 		RSSetState(ID3D11RasterizerState* pRasterizerState) noexcept;
 
 	/**
-		* @brief Sets the input layout for the input-assembler stage.
-		* @param pInputLayout A pointer to the ID3D11InputLayout interface that describes the input layout.
+		* @brief Establece el layout de entrada de la etapa Input-Assembler.
+		* @param pInputLayout Layout de entrada que se aplicará.
 		*/
 	void
 		IASetInputLayout(ID3D11InputLayout* pInputLayout) noexcept;
 
 	/**
-		* @brief Sets the primitive topology for the input-assembler stage.
-		* @param topology The primitive topology to set (e.g., D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST).
+		* @brief Establece la topología de primitivas de la etapa Input-Assembler.
+		* @param topology Topología que se utilizará (por ejemplo, @c D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST).
 		*/
 	void
 		IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY topology) noexcept;
 
 	/**
-		* @brief Sets the vertex buffers for the input-assembler stage.
-		* @param startSlot The first input slot for binding.
-		* @param numBuffers The number of vertex buffers to bind.
-		* @param ppVertexBuffers A pointer to an array of vertex buffer pointers.
-		* @param pStrides A pointer to an array of stride values (size of each vertex).
-		* @param pOffsets A pointer to an array of offset values (offset from the start of each buffer).
+		* @brief Enlaza buffers de vértices a la etapa Input-Assembler.
+		* @param startSlot Primer slot de entrada.
+		* @param numBuffers Cantidad de buffers que se enlazarán.
+		* @param ppVertexBuffers Arreglo de punteros a buffers de vértices.
+		* @param pStrides Arreglo con el tamaño, en bytes, de cada vértice.
+		* @param pOffsets Arreglo con los desplazamientos iniciales de cada buffer.
 		*/
 	void
 		IASetVertexBuffers(unsigned int startSlot,
@@ -122,10 +149,10 @@ public:
 			const unsigned int* pOffsets) noexcept;
 
 	/**
-		  * @brief Sets the index buffer for the input-assembler stage.
-		  * @param pIndexBuffer A pointer to the index buffer to set.
-		  * @param format The format of the index buffer (e.g., DXGI_FORMAT_R32_UINT).
-		  * @param offset The offset into the index buffer.
+		  * @brief Enlaza el buffer de índices a la etapa Input-Assembler.
+		  * @param pIndexBuffer Buffer de índices que se enlazará.
+		  * @param format Formato de los índices (por ejemplo, @c DXGI_FORMAT_R32_UINT).
+		  * @param offset Desplazamiento inicial dentro del buffer, en bytes.
 		  */
 	void
 		IASetIndexBuffer(ID3D11Buffer* pIndexBuffer,
@@ -133,10 +160,10 @@ public:
 			unsigned int offset) noexcept;
 
 	/**
-		  * @brief Sets the vertex shader for the vertex-shader stage.
-		  * @param pVertexShader A pointer to the ID3D11VertexShader interface that describes the vertex shader.
-		  * @param ppClassInstances A pointer to an array of class instance pointers (can be nullptr if not used).
-		  * @param numClassInstances The number of class instances (can be 0 if not used).
+		  * @brief Establece el vertex shader activo.
+		  * @param pVertexShader Vertex shader que se aplicará.
+		  * @param ppClassInstances Arreglo opcional de instancias de clase.
+		  * @param numClassInstances Cantidad de instancias de clase.
 		  */
 	void
 		VSSetShader(ID3D11VertexShader* pVertexShader,
@@ -144,10 +171,10 @@ public:
 			unsigned int numClassInstances = 0) noexcept;
 
 	/**
-		  * @brief Sets the pixel shader for the pixel-shader stage.
-		  * @param pPixelShader A pointer to the ID3D11PixelShader interface that describes the pixel shader.
-		  * @param ppClassInstances A pointer to an array of class instance pointers (can be nullptr if not used).
-		  * @param numClassInstances The number of class instances (can be 0 if not used).
+		  * @brief Establece el pixel shader activo.
+		  * @param pPixelShader Pixel shader que se aplicará.
+		  * @param ppClassInstances Arreglo opcional de instancias de clase.
+		  * @param numClassInstances Cantidad de instancias de clase.
 		  */
 	void
 		PSSetShader(ID3D11PixelShader* pPixelShader,
@@ -155,10 +182,10 @@ public:
 			unsigned int numClassInstances = 0) noexcept;
 
 	/**
-		  * @brief Sets the constant buffers for the vertex-shader stage.
-		  * @param startSlot The first constant buffer slot for binding.
-		  * @param numBuffers The number of constant buffers to bind.
-		  * @param ppConstantBuffers A pointer to an array of constant buffer pointers.
+		  * @brief Enlaza buffers de constantes al vertex shader.
+		  * @param startSlot Primer slot de constantes.
+		  * @param numBuffers Cantidad de buffers de constantes.
+		  * @param ppConstantBuffers Arreglo de punteros a buffers de constantes.
 		  */
 	void
 		VSSetConstantBuffers(unsigned int startSlot,
@@ -166,11 +193,13 @@ public:
 			ID3D11Buffer* const* ppConstantBuffers) noexcept;
 
 	/**
-		* @brief Updates a subresource.
-		* @param pDstResource A pointer to the destination resource.
-		* @param dstSubresource The subresource index of the destination resource.
-		* @param pDstBox A pointer to the bounding box for the destination resource.
-		* @param pSrcData A pointer to the source data.
+		* @brief Actualiza un subrecurso del recurso de destino.
+		* @param pDstResource Recurso que recibirá los datos.
+		* @param dstSubresource Índice del subrecurso de destino.
+		* @param pDstBox Región de destino; puede ser @c nullptr para actualizar el recurso completo.
+		* @param pSrcData Puntero a los datos de origen.
+		* @param srcRowPitch Tamaño de una fila de datos, en bytes.
+		* @param srcDepthPitch Tamaño de una región de profundidad, en bytes.
 		*/
 	void
 		UpdateSubresource(ID3D11Resource* pDstResource,
@@ -181,10 +210,10 @@ public:
 			unsigned int srcDepthPitch) noexcept;
 
 	/**
-		* @brief Draws indexed geometry.
-		* @param indexCount The number of indices to draw.
-		* @param startIndexLocation The location of the first index to draw.
-		* @param baseVertexLocation The location of the first vertex to use.
+		* @brief Emite una llamada de dibujo de geometría indexada.
+		* @param indexCount Cantidad de índices que se dibujarán.
+		* @param startIndexLocation Índice inicial dentro del buffer de índices.
+		* @param baseVertexLocation Desplazamiento base de vértices.
 		*/
 	void
 		DrawIndexed(unsigned int indexCount,
@@ -193,5 +222,6 @@ public:
 
 
 private:
+	/** @brief Referencia COM al contexto inmediato de Direct3D 11. */
 	ID3D11DeviceContext* m_deviceContext = nullptr;
 };

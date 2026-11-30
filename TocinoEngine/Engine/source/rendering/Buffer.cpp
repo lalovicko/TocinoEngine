@@ -1,7 +1,18 @@
+/**
+ * @file Buffer.cpp
+ * @brief Implementación de la creación, actualización, enlace y liberación de buffers D3D11.
+ */
 #include "Rendering/Buffer.h"
 #include "Rendering/Device.h"
 #include "Rendering/DeviceContext.h"
 
+ /**
+  * @brief Crea un buffer inmutable a partir de los vértices o índices de una malla.
+  * @param device Dispositivo de Direct3D 11.
+  * @param mesh Malla que proporciona los datos de origen.
+  * @param bindFlag Tipo de buffer solicitado: vértices o índices.
+  * @return @c S_OK si la creación se completa; de lo contrario, el código @c HRESULT.
+  */
 HRESULT
 Buffer::init(Device& device, const MeshComponent& mesh, unsigned int bindFlag) {
 	if (!device.getDevice()) {
@@ -47,6 +58,12 @@ Buffer::init(Device& device, const MeshComponent& mesh, unsigned int bindFlag) {
 	return createBuffer(device, desc, &data);
 }
 
+/**
+ * @brief Crea un constant buffer con el tamaño especificado.
+ * @param device Dispositivo de Direct3D 11.
+ * @param ByteWidth Tamaño del buffer en bytes.
+ * @return @c S_OK si la creación se completa; de lo contrario, el código @c HRESULT.
+ */
 HRESULT
 Buffer::init(Device& device, unsigned int ByteWidth) {
 	if (!device.getDevice()) {
@@ -68,6 +85,18 @@ Buffer::init(Device& device, unsigned int ByteWidth) {
 	return createBuffer(device, desc, nullptr);
 }
 
+/**
+ * @brief Actualiza el contenido del buffer mediante @c UpdateSubresource.
+ * @param deviceContext Contexto desde el que se realiza la actualización (el método actual
+ *                      utiliza directamente el contexto almacenado en este objeto).
+ * @param pDstResource Recurso de destino recibido por la API.
+ * @param DstSubresource Índice del subrecurso.
+ * @param pDstBox Región que se actualizará; @c nullptr indica el recurso completo.
+ * @param pSrcData Datos de origen.
+ * @param SrcRowPitch Paso de fila en bytes.
+ * @param SrcDepthPitch Paso de profundidad en bytes.
+ * @note La implementación utiliza @c m_buffer como destino e ignora @p pDstResource.
+ */
 void
 Buffer::update(DeviceContext& deviceContext,
 	ID3D11Resource* pDstResource,
@@ -93,6 +122,14 @@ Buffer::update(DeviceContext& deviceContext,
 		SrcDepthPitch);
 }
 
+/**
+ * @brief Enlaza el buffer a la etapa correspondiente del pipeline.
+ * @param deviceContext Contexto inmediato que recibirá el enlace.
+ * @param StartSlot Slot inicial.
+ * @param NumBuffers Cantidad de buffers a enlazar.
+ * @param setPixelShader Indica si un constant buffer también debe enlazarse al Pixel Shader.
+ * @param format Formato de índices cuando se enlaza un index buffer.
+ */
 void
 Buffer::render(DeviceContext& deviceContext,
 	unsigned int StartSlot,
@@ -127,11 +164,19 @@ Buffer::render(DeviceContext& deviceContext,
 	}
 }
 
+/** @brief Libera el recurso COM almacenado en @c m_buffer. */
 void
 Buffer::destroy() {
 	SAFE_RELEASE(m_buffer);
 }
 
+/**
+ * @brief Crea el recurso D3D11 usando un descriptor y datos iniciales opcionales.
+ * @param device Dispositivo que creará el recurso.
+ * @param desc Descriptor del buffer.
+ * @param initData Datos iniciales; puede ser @c nullptr.
+ * @return @c S_OK si la creación fue exitosa; en otro caso, el código @c HRESULT.
+ */
 HRESULT
 Buffer::createBuffer(Device& device,
 	D3D11_BUFFER_DESC& desc,

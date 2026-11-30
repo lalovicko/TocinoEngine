@@ -1,10 +1,19 @@
+/**
+ * @file DeviceContext.cpp
+ * @brief Implementación de las operaciones del contexto inmediato de Direct3D 11.
+ */
 #include "Rendering/DeviceContext.h"
 
+ /** @brief Destructor; delega la liberación en @c destroy(). */
 DeviceContext::~DeviceContext()
 {
 	destroy();
 }
 
+/**
+ * @brief Limpia el estado del contexto y libera su referencia COM.
+ * @details Llama a @c ClearState antes de liberar la interfaz.
+ */
 void
 DeviceContext::destroy() {
 	if (m_deviceContext) {
@@ -14,6 +23,11 @@ DeviceContext::destroy() {
 	}
 }
 
+/**
+ * @brief Devuelve la interfaz del contexto inmediato.
+ * @return Referencia al contexto.
+ * @pre @c m_deviceContext debe ser distinto de @c nullptr.
+ */
 ID3D11DeviceContext&
 DeviceContext::requireContext() const noexcept
 {
