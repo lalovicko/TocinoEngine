@@ -201,6 +201,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="include\rendering\DepthStencilView.cpp" />
+    <ClCompile Include="include\rendering\RasterizerState.cpp" />
     <ClCompile Include="include\rendering\RenderTargetView.cpp" />
     <ClCompile Include="source\Engine.cpp" />
     <ClCompile Include="source\rendering\Buffer.cpp" />
@@ -221,8 +222,10 @@
     <ClInclude Include="include\rendering\Buffer.h" />
     <ClInclude Include="include\rendering\DepthStencilView.h" />
     <ClInclude Include="include\rendering\Device.h" />
+    <ClInclude Include="include\rendering\InputLayout.h" />
     <ClInclude Include="include\rendering\RasterizerState.h" />
     <ClInclude Include="include\rendering\RenderTargetView.h" />
+    <ClInclude Include="include\rendering\ShaderProgram.h" />
     <ClInclude Include="include\rendering\SwapChain.h" />
     <ClInclude Include="include\rendering\Texture2D.h" />
     <ClInclude Include="source\rendering\DeviceContext.h" />

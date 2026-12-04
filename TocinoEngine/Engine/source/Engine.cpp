@@ -1,72 +1,50 @@
-/**
- * @file Engine.cpp
- * @brief Implementación del ciclo de vida y del renderizado principal del motor.
- * @details Configura Direct3D 11, crea los recursos para dibujar un cubo y presenta
- *          cada cuadro mediante una cadena de intercambio (swap chain).
- */
 #include <Engine/Engine.h>
 #include <Engine/MeshComponent.h>
 #include <Rendering/Device.h>
 #include <Rendering/DeviceContext.h>
 #include <Rendering/Texture2D.h>
 #include <Rendering/Buffer.h>
+#include <Rendering/RenderTargetView.h>
+#include <Rendering/DepthStencilView.h>
+#include <Rendering/RasterizerState.h>
 
 
- /**
-  * @struct Engine::Implementation
-  * @brief Estado privado del motor y propietario de sus recursos de Direct3D 11.
-  * @details Agrupa dispositivo, contexto, swap chain, vistas, buffers, shaders,
-  *          geometría y datos temporales necesarios para renderizar.
-  */
+
 struct
     Engine::Implementation {
-    /**
-     * @struct TransformBuffer
-     * @brief Datos constantes enviados al shader para transformar los vértices.
-     * @details Su alineación de 16 bytes cumple el requisito de los constant buffers.
-     */
     struct alignas(16) TransformBuffer
     {
-        /** @brief Matriz combinada de mundo, vista y proyección. */
         DirectX::XMFLOAT4X4 worldViewProjection;
     };
 
-    HWND window = nullptr; ///< Ventana Win32 sobre la que se presenta el resultado.
+    HWND window = nullptr;
 
-    std::uint32_t width = 0; ///< Ancho del área de renderizado, en píxeles.
-    std::uint32_t height = 0; ///< Alto del área de renderizado, en píxeles.
+    std::uint32_t width = 0;
+    std::uint32_t height = 0;
 
-    Device device; ///< Dispositivo lógico de Direct3D 11.
-    DeviceContext context; ///< Contexto inmediato utilizado para enviar comandos.
-    IDXGISwapChain* swapChain = nullptr; ///< Cadena de intercambio que presenta los cuadros.
-    ID3D11RenderTargetView* renderTarget = nullptr; ///< Vista del back buffer como destino de renderizado.
-    Texture2D backBuffer; ///< Recurso de textura correspondiente al back buffer.
-    Texture2D depthStencilBuffer; ///< Textura utilizada para profundidad y stencil.
-    ID3D11DepthStencilView* depthStencilView = nullptr; ///< Vista DSV de la textura de profundidad.
+    Device device;
+    DeviceContext context;
+    IDXGISwapChain* swapChain = nullptr;
+    RenderTargetView renderTargetView;
+    Texture2D backBuffer;
+    Texture2D depthStencilBuffer;
+    DepthStencilView depthStencilView;
 
-    Buffer vertexBuffer; ///< Buffer de vértices del cubo de prueba.
-    Buffer indexBuffer; ///< Buffer de índices del cubo de prueba.
-    Buffer transformBuffer; ///< Constant buffer con la matriz World-View-Projection.
+    Buffer vertexBuffer;
+    Buffer indexBuffer;
+    Buffer transformBuffer;
 
-    ID3D11RasterizerState* rasterizerState = nullptr; ///< Estado de rasterizado aplicado durante el dibujo.
+    RasterizerState rasterizerState;
 
-    std::chrono::steady_clock::time_point startTime{}; ///< Instante de inicio usado para animar el cubo.
+    std::chrono::steady_clock::time_point startTime{};
 
-    MeshComponent mesh; ///< Datos de CPU de la geometría que se dibuja.
+    MeshComponent mesh;
 
-    ID3D11VertexShader* vertexShader = nullptr; ///< Vertex shader compilado.
-    ID3D11PixelShader* pixelShader = nullptr; ///< Pixel shader compilado.
-    ID3D11InputLayout* inputLayout = nullptr; ///< Layout que describe el formato de @c Vertex.
+    // Shader Program
+    ID3D11VertexShader* vertexShader = nullptr;
+    ID3D11PixelShader* pixelShader = nullptr;
+    ID3D11InputLayout* inputLayout = nullptr;
 
-    /**
-     * @brief Compila una entrada HLSL desde un archivo.
-     * @param filename Ruta del archivo HLSL.
-     * @param entryPoint Nombre de la función de entrada del shader.
-     * @param shaderModel Perfil de shader (por ejemplo, @c vs_5_0 o @c ps_5_0).
-     * @param shaderBlob Dirección que recibe el blob de bytecode compilado.
-     * @return @c true si la compilación tiene éxito; en otro caso @c false.
-     * @note Los mensajes del compilador se envían a la salida de depuración.
-     */
     static bool
         CompileShader(const wchar_t* filename, const char* entryPoint,
             const char* shaderModel, ID3DBlob** shaderBlob) noexcept {
@@ -119,11 +97,6 @@ struct
         return true;
     }
 
-    /**
-     * @brief Libera todos los recursos propiedad de la implementación.
-     * @details Destruye vistas, buffers, shaders, swap chain, contexto y dispositivo,
-     *          y restablece la ventana y dimensiones almacenadas.
-     */
     void ReleaseResources() noexcept
     {
         //if (context)
@@ -133,7 +106,7 @@ struct
         //}
 
 
-        SafeRelease(rasterizerState);
+        rasterizerState.destroy();
         transformBuffer.destroy();
         //SafeRelease(transformBuffer);
         //SafeRelease(indexBuffer);
@@ -144,10 +117,12 @@ struct
         SafeRelease(pixelShader);
         SafeRelease(vertexShader);
 
-        SafeRelease(depthStencilView);
+        //SafeRelease(depthStencilView);
+        depthStencilView.destroy();
         depthStencilBuffer.destroy();
         //SafeRelease(depthStencilBuffer);
-        SafeRelease(renderTarget);
+        //SafeRelease(renderTarget);
+        renderTargetView.destroy();
 
         SafeRelease(swapChain);
         backBuffer.destroy();
@@ -163,16 +138,12 @@ struct
 
 };
 
-/**
- * @brief Construye el motor y asigna su objeto de implementación mediante @c new (std::nothrow).
- */
 Engine::Engine() noexcept
     : m_implementation(
         new (std::nothrow) Implementation{}
     )
 {}
 
-/** @brief Apaga el motor y destruye su objeto de implementación. */
 Engine::~Engine() noexcept
 {
     Shutdown();
@@ -181,15 +152,6 @@ Engine::~Engine() noexcept
     m_implementation = nullptr;
 }
 
-/**
- * @brief Crea y configura los recursos necesarios para renderizar el cubo de prueba.
- * @param nativeWindow Ventana Win32 recibida como puntero opaco.
- * @param width Ancho de renderizado en píxeles.
- * @param height Alto de renderizado en píxeles.
- * @return @c true si la inicialización concluye; @c false si falla una validación o creación.
- * @details Intenta primero el dispositivo de hardware y, si falla, vuelve a intentarlo
- *          con WARP. Ante un error posterior libera los recursos creados parcialmente.
- */
 bool Engine::Initialize(
     void* nativeWindow,
     std::uint32_t width,
@@ -206,17 +168,12 @@ bool Engine::Initialize(
 
     Implementation& engine = *m_implementation;
 
-    // Permite reinicializar la instancia de forma segura.
     engine.ReleaseResources();
 
     engine.window = static_cast<HWND>(nativeWindow);
     engine.width = width;
     engine.height = height;
 
-    // Swapchain configuration 
-    /* Brief: This configuration is used to create the swapchain for the Direct3D device.
-  It specifies the number of buffers, the format of the back buffer, the refresh rate,
-  and other properties related to how the swapchain will behave.*/
     DXGI_SWAP_CHAIN_DESC swapChainDescription{};
 
     swapChainDescription.BufferCount = 2;
@@ -228,7 +185,7 @@ bool Engine::Initialize(
     swapChainDescription.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
     swapChainDescription.OutputWindow = engine.window;
     swapChainDescription.SampleDesc.Count = 1;
-    swapChainDescription.SampleDesc.Quality = 0; // Antialising
+    swapChainDescription.SampleDesc.Quality = 0; 
     swapChainDescription.Windowed = TRUE;
     swapChainDescription.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
@@ -253,15 +210,12 @@ bool Engine::Initialize(
         engine.context.getDeviceContextAddress()
     );
 
-    // Si falla la GPU física, utiliza el rasterizador
-    // por software de Windows.
+    
     if (FAILED(result))
     {
         SafeRelease(engine.swapChain);
         engine.context.destroy();
-        //SafeRelease(engine.context);
         engine.device.destroy();
-        //SafeRelease(engine.device);
 
         result = D3D11CreateDeviceAndSwapChain(
             nullptr,
@@ -298,9 +252,9 @@ bool Engine::Initialize(
         return false;
     }
 
-    result = engine.device.CreateRenderTargetView(engine.backBuffer.GetTexture(),
-        nullptr,
-        &engine.renderTarget);
+    result = engine.renderTargetView.init(engine.device,
+        engine.backBuffer,
+        DXGI_FORMAT_R8G8B8A8_UNORM);
 
     if (FAILED(result))
     {
@@ -320,7 +274,9 @@ bool Engine::Initialize(
         return false;
     }
 
-    result = engine.device.CreateDepthStencilView(engine.depthStencilBuffer.GetTexture(), nullptr, &engine.depthStencilView);
+    result = engine.depthStencilView.init(engine.device,
+        engine.depthStencilBuffer,
+        DXGI_FORMAT_D24_UNORM_S8_UINT);
 
     if (FAILED(result))
     {
@@ -348,7 +304,7 @@ bool Engine::Initialize(
     ID3DBlob* pixelShaderBlob = nullptr;
 
     if (!Implementation::CompileShader(
-        L"bin\\Shaders\\Cube.hlsl",
+        L"shaders\\Cube.hlsl",
         "VSMain",
         "vs_5_0",
         &vertexShaderBlob))
@@ -358,7 +314,7 @@ bool Engine::Initialize(
     }
 
     if (!Implementation::CompileShader(
-        L"bin\\Shaders\\Cube.hlsl",
+        L"shaders\\Cube.hlsl",
         "PSMain",
         "ps_5_0",
         &pixelShaderBlob))
@@ -415,7 +371,7 @@ bool Engine::Initialize(
     }
 
     constexpr Vertex vertices[]{
-        // Frente
+        
         {
             { -1.0f,  1.0f, -1.0f },
             {  1.0f,  0.0f,  0.0f, 1.0f }
@@ -433,7 +389,7 @@ bool Engine::Initialize(
             {  1.0f,  1.0f,  0.0f, 1.0f }
         },
 
-        // Atrás
+       
         {
             { -1.0f,  1.0f, 1.0f },
             {  1.0f,  0.0f, 1.0f, 1.0f }
@@ -452,7 +408,6 @@ bool Engine::Initialize(
         }
     };
 
-    // Store vertices in the mesh component
     for (const auto& vertex : vertices) {
         engine.mesh.m_vertex.push_back(vertex);
     }
@@ -469,32 +424,25 @@ bool Engine::Initialize(
 
     constexpr unsigned int indices[]
     {
-        // Frente
         0, 1, 2,
         0, 2, 3,
 
-        // Atrás
         5, 4, 7,
         5, 7, 6,
 
-        // Izquierda
         4, 0, 3,
         4, 3, 7,
 
-        // Derecha
         1, 5, 6,
         1, 6, 2,
 
-        // Arriba
         4, 5, 1,
         4, 1, 0,
 
-        // Abajo
         3, 2, 6,
         3, 6, 7
     };
 
-    // Store indices in the mesh component
     for (const auto& index : indices) {
         engine.mesh.m_index.push_back(index);
     }
@@ -517,15 +465,7 @@ bool Engine::Initialize(
         return false;
     }
 
-    D3D11_RASTERIZER_DESC rasterizerDescription{};
-
-    rasterizerDescription.FillMode = D3D11_FILL_SOLID;
-
-    rasterizerDescription.CullMode = D3D11_CULL_NONE;
-
-    rasterizerDescription.DepthClipEnable = TRUE;
-
-    result = engine.device.CreateRasterizerState(&rasterizerDescription, &engine.rasterizerState);
+    result = engine.rasterizerState.init(engine.device);
 
     if (FAILED(result))
     {
@@ -539,12 +479,6 @@ bool Engine::Initialize(
     return true;
 }
 
-/**
- * @brief Actualiza la transformación animada, dibuja la geometría indexada y presenta el cuadro.
- * @details Calcula las matrices de mundo, vista y proyección, actualiza el constant buffer,
- *          configura el pipeline y ejecuta @c DrawIndexed seguido de @c Present.
- * @note La función retorna sin dibujar cuando falta alguno de los recursos requeridos.
- */
 void Engine::Render() noexcept
 {
     if (!m_implementation)
@@ -554,8 +488,8 @@ void Engine::Render() noexcept
 
     if (!engine.context.getDeviceContext() ||
         !engine.swapChain ||
-        !engine.renderTarget ||
-        !engine.depthStencilView ||
+        !engine.renderTargetView.getRenderTargetView() ||
+        !engine.depthStencilView.getDepthStencilView() ||
         !engine.vertexBuffer.getBuffer() ||
         !engine.indexBuffer.getBuffer() ||
         !engine.transformBuffer.getBuffer() ||
@@ -574,24 +508,14 @@ void Engine::Render() noexcept
         1.0f
     };
 
-    engine.context.OMSetRenderTargets(
-        1,
-        &engine.renderTarget,
-        engine.depthStencilView
-    );
 
-    engine.context.ClearRenderTargetView(
-        engine.renderTarget,
-        clearColor
-    );
-
-    engine.context.ClearDepthStencilView(
+    engine.renderTargetView.render(engine.context,
         engine.depthStencilView,
-        D3D11_CLEAR_DEPTH |
-        D3D11_CLEAR_STENCIL,
-        1.0f,
-        0
-    );
+        1,
+        clearColor);
+
+
+    engine.depthStencilView.render(engine.context);
 
     const auto currentTime =
         std::chrono::steady_clock::now();
@@ -659,9 +583,7 @@ void Engine::Render() noexcept
         D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST
     );
 
-    engine.context.RSSetState(
-        engine.rasterizerState
-    );
+    engine.rasterizerState.render(engine.context);
 
     engine.context.VSSetShader(
         engine.vertexShader,
@@ -686,10 +608,6 @@ void Engine::Render() noexcept
     engine.swapChain->Present(1, 0);
 }
 
-/**
- * @brief Libera los recursos del motor si su implementación existe.
- * @details Puede llamarse de forma explícita antes del destructor.
- */
 void Engine::Shutdown() noexcept
 {
     if (m_implementation)

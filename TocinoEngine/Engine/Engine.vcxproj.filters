@@ -45,6 +45,9 @@
     <ClCompile Include="include\rendering\DepthStencilView.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
+    <ClCompile Include="include\rendering\RasterizerState.cpp">
+      <Filter>Archivos de recursos</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\engine\API.h">
@@ -81,6 +84,12 @@
       <Filter>Archivos de encabezado\rendering</Filter>
     </ClInclude>
     <ClInclude Include="include\rendering\RasterizerState.h">
+      <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rendering\ShaderProgram.h">
+      <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rendering\InputLayout.h">
       <Filter>Archivos de encabezado\rendering</Filter>
     </ClInclude>
   </ItemGroup>
