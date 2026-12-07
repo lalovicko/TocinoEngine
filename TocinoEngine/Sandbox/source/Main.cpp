@@ -12,7 +12,7 @@ wWinMain(HINSTANCE instance, HINSTANCE previousInstance, PWSTR commandLine, int 
 
     Window window;
 
-    if (!window.Create(instance, L"Nova Engine", CLIENT_WIDTH, CLIENT_HEIGHT))
+    if (!window.Create(instance, L"Tocino Engine", CLIENT_WIDTH, CLIENT_HEIGHT))
     {
         MessageBoxW(
             nullptr,
