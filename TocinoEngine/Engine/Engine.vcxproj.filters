@@ -77,9 +77,6 @@
     <ClInclude Include="include\rendering\Texture2D.h">
       <Filter>Archivos de encabezado\rendering</Filter>
     </ClInclude>
-    <ClInclude Include="include\rendering\RenderTargetView.h">
-      <Filter>Archivos de encabezado\rendering</Filter>
-    </ClInclude>
     <ClInclude Include="include\rendering\DepthStencilView.h">
       <Filter>Archivos de encabezado\rendering</Filter>
     </ClInclude>
@@ -91,6 +88,9 @@
     </ClInclude>
     <ClInclude Include="include\rendering\InputLayout.h">
       <Filter>Archivos de encabezado\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rendering\RenderTargetView.h">
+      <Filter>Archivos de encabezado\engine</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
