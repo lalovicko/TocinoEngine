@@ -200,13 +200,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="include\rendering\DepthStencilView.cpp" />
-    <ClCompile Include="include\rendering\RasterizerState.cpp" />
-    <ClCompile Include="include\rendering\RenderTargetView.cpp" />
     <ClCompile Include="source\Engine.cpp" />
     <ClCompile Include="source\rendering\Buffer.cpp" />
+    <ClCompile Include="source\rendering\DepthStencilView.cpp" />
     <ClCompile Include="source\rendering\Device.cpp" />
     <ClCompile Include="source\rendering\DeviceContext.cpp" />
+    <ClCompile Include="source\rendering\RasterizerState.cpp" />
+    <ClCompile Include="source\rendering\RenderTargetView.cpp" />
     <ClCompile Include="source\rendering\Texture2D.cpp" />
   </ItemGroup>
   <ItemGroup>

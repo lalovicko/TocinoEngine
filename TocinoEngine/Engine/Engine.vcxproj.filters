@@ -39,13 +39,13 @@
     <ClCompile Include="source\rendering\Texture2D.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
-    <ClCompile Include="include\rendering\RenderTargetView.cpp">
+    <ClCompile Include="source\rendering\RasterizerState.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
-    <ClCompile Include="include\rendering\DepthStencilView.cpp">
+    <ClCompile Include="source\rendering\DepthStencilView.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
-    <ClCompile Include="include\rendering\RasterizerState.cpp">
+    <ClCompile Include="source\rendering\RenderTargetView.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
   </ItemGroup>
