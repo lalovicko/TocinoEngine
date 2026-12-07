@@ -1,0 +1,668 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TocinoEngine: Referencia de la clase Texture2D</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TocinoEngine
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_texture2_d.html','','class_texture2_d-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia de la clase Texture2D</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Encapsula una textura 2D en Direct3D 11, incluyendo su recurso y vista como Shader Resource.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_texture2_d_8h_source.html">Texture2D.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:a6a7dbc3b9d162c4b6a8098459194529f" id="r_a6a7dbc3b9d162c4b6a8098459194529f"><td class="memItemLeft"><a id="a6a7dbc3b9d162c4b6a8098459194529f" name="a6a7dbc3b9d162c4b6a8098459194529f"></a>
+&#160;</td><td class="memItemRight"><b>Texture2D</b> () noexcept=default</td></tr>
+<tr class="memdesc:a6a7dbc3b9d162c4b6a8098459194529f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construye una textura vacía, sin recursos de GPU. <br /></td></tr>
+<tr class="memitem:afa644ef5e703fd06dbf2fc463e8666f4" id="r_afa644ef5e703fd06dbf2fc463e8666f4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afa644ef5e703fd06dbf2fc463e8666f4">~Texture2D</a> () noexcept</td></tr>
+<tr class="memdesc:afa644ef5e703fd06dbf2fc463e8666f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera el recurso y la vista asociados a la textura.  <br /></td></tr>
+<tr class="memitem:ab3535df92375024c0f533d8aa29bcac3" id="r_ab3535df92375024c0f533d8aa29bcac3"><td class="memItemLeft"><a id="ab3535df92375024c0f533d8aa29bcac3" name="ab3535df92375024c0f533d8aa29bcac3"></a>
+&#160;</td><td class="memItemRight"><b>Texture2D</b> (const <a class="el" href="class_texture2_d.html">Texture2D</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ab3535df92375024c0f533d8aa29bcac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deshabilita la copia para evitar duplicar la propiedad de referencias COM. <br /></td></tr>
+<tr class="memitem:a8ead868d2091effe12af24648571789d" id="r_a8ead868d2091effe12af24648571789d"><td class="memItemLeft"><a id="a8ead868d2091effe12af24648571789d" name="a8ead868d2091effe12af24648571789d"></a>
+<a class="el" href="class_texture2_d.html">Texture2D</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const <a class="el" href="class_texture2_d.html">Texture2D</a> &amp;)=delete</td></tr>
+<tr class="memitem:aab0670d1d335b99263aa7d492cc90e52" id="r_aab0670d1d335b99263aa7d492cc90e52"><td class="memItemLeft"><a id="aab0670d1d335b99263aa7d492cc90e52" name="aab0670d1d335b99263aa7d492cc90e52"></a>
+&#160;</td><td class="memItemRight"><b>Texture2D</b> (<a class="el" href="class_texture2_d.html">Texture2D</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:aab0670d1d335b99263aa7d492cc90e52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deshabilita el movimiento de la instancia. <br /></td></tr>
+<tr class="memitem:ac16bb08b562eaf0ce960addf1be6f476" id="r_ac16bb08b562eaf0ce960addf1be6f476"><td class="memItemLeft"><a id="ac16bb08b562eaf0ce960addf1be6f476" name="ac16bb08b562eaf0ce960addf1be6f476"></a>
+<a class="el" href="class_texture2_d.html">Texture2D</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="class_texture2_d.html">Texture2D</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a6a72b26f07d3ee9036517540d5f638e1" id="r_a6a72b26f07d3ee9036517540d5f638e1"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="#a6a72b26f07d3ee9036517540d5f638e1">init</a> (<a class="el" href="class_device.html">Device</a> &amp;device, const std::string &amp;textureName, <a class="el" href="_prerequisites_8h.html#ab8685fb7f8f0003664786f0e1e04f65a">ExtensionType</a> extensionType)</td></tr>
+<tr class="memdesc:a6a72b26f07d3ee9036517540d5f638e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa una textura cargada desde archivo.  <br /></td></tr>
+<tr class="memitem:a9565b0aafa15963e6e1e6d9cb58f0bcb" id="r_a9565b0aafa15963e6e1e6d9cb58f0bcb"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="#a9565b0aafa15963e6e1e6d9cb58f0bcb">init</a> (<a class="el" href="class_device.html">Device</a> &amp;device, unsigned int width, unsigned int height, DXGI_FORMAT Format, unsigned int BindFlags, unsigned int sampleCount=1, unsigned int qualityLevels=0)</td></tr>
+<tr class="memdesc:a9565b0aafa15963e6e1e6d9cb58f0bcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa una textura creada desde memoria.  <br /></td></tr>
+<tr class="memitem:a1e27b3e3b23f60afdbac8ced31b3ff50" id="r_a1e27b3e3b23f60afdbac8ced31b3ff50"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="#a1e27b3e3b23f60afdbac8ced31b3ff50">init</a> (<a class="el" href="class_device.html">Device</a> &amp;device, <a class="el" href="class_texture2_d.html">Texture2D</a> &amp;textureRef, DXGI_FORMAT format)</td></tr>
+<tr class="memdesc:a1e27b3e3b23f60afdbac8ced31b3ff50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa una textura a partir de otra existente.  <br /></td></tr>
+<tr class="memitem:a8fafcbf99748c8f1920c3c8eb95f0d0f" id="r_a8fafcbf99748c8f1920c3c8eb95f0d0f"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="#a8fafcbf99748c8f1920c3c8eb95f0d0f">InitTextureFromImage</a> (<a class="el" href="class_device.html">Device</a> &amp;device, const std::string &amp;fullPath, <a class="el" href="class_texture2_d.html">Texture2D</a> &amp;texture)</td></tr>
+<tr class="memdesc:a8fafcbf99748c8f1920c3c8eb95f0d0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga una imagen desde disco y prepara el recurso de textura correspondiente.  <br /></td></tr>
+<tr class="memitem:a02b7f5952af042238837d4eab7eecab1" id="r_a02b7f5952af042238837d4eab7eecab1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a02b7f5952af042238837d4eab7eecab1">render</a> (<a class="el" href="class_device_context.html">DeviceContext</a> &amp;deviceContext, unsigned int StartSlot, unsigned int NumViews)</td></tr>
+<tr class="memdesc:a02b7f5952af042238837d4eab7eecab1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asigna la textura al pipeline de render.  <br /></td></tr>
+<tr class="memitem:ae9a9a04a7133c0ccdf273a6374995fde" id="r_ae9a9a04a7133c0ccdf273a6374995fde"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae9a9a04a7133c0ccdf273a6374995fde">destroy</a> ()</td></tr>
+<tr class="memdesc:ae9a9a04a7133c0ccdf273a6374995fde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera los recursos de la textura.  <br /></td></tr>
+<tr class="memitem:a050f4512ad176c5a46d6a10733dc4a8b" id="r_a050f4512ad176c5a46d6a10733dc4a8b"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="#a050f4512ad176c5a46d6a10733dc4a8b">CreateCubemap</a> (<a class="el" href="class_device.html">Device</a> &amp;device, <a class="el" href="class_device_context.html">DeviceContext</a> &amp;deviceContext, const std::array&lt; std::string, 6 &gt; &amp;facePaths, bool generateMips)</td></tr>
+<tr class="memdesc:a050f4512ad176c5a46d6a10733dc4a8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una textura cubemap a partir de seis imágenes, una por cara.  <br /></td></tr>
+<tr class="memitem:a52e4343a19d019ed95a991140402a77a" id="r_a52e4343a19d019ed95a991140402a77a"><td class="memItemLeft">ID3D11ShaderResourceView *&#160;</td><td class="memItemRight"><a class="el" href="#a52e4343a19d019ed95a991140402a77a">CreateCubemapFaceSRV</a> (ID3D11Device *device, ID3D11Texture2D *cubemapTex, DXGI_FORMAT format, unsigned int faceIndex, unsigned int mipLevels=1)</td></tr>
+<tr class="memdesc:a52e4343a19d019ed95a991140402a77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una vista SRV que expone una sola cara de una textura tipo cubemap.  <br /></td></tr>
+<tr class="memitem:ad6fee6d9a3d8ac6fa8a0c23921d2e3ce" id="r_ad6fee6d9a3d8ac6fa8a0c23921d2e3ce"><td class="memItemLeft"><a id="ad6fee6d9a3d8ac6fa8a0c23921d2e3ce" name="ad6fee6d9a3d8ac6fa8a0c23921d2e3ce"></a>
+ID3D11Texture2D *&#160;</td><td class="memItemRight"><b>GetTexture</b> () const noexcept</td></tr>
+<tr class="memdesc:ad6fee6d9a3d8ac6fa8a0c23921d2e3ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el recurso de textura sin transferir su propiedad. <br /></td></tr>
+<tr class="memitem:a4f61bd9f39b019cfb94a234c78dd064c" id="r_a4f61bd9f39b019cfb94a234c78dd064c"><td class="memItemLeft"><a id="a4f61bd9f39b019cfb94a234c78dd064c" name="a4f61bd9f39b019cfb94a234c78dd064c"></a>
+ID3D11Texture2D **&#160;</td><td class="memItemRight"><b>GetTextureAddress</b> () noexcept</td></tr>
+<tr class="memdesc:a4f61bd9f39b019cfb94a234c78dd064c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la dirección del puntero interno para funciones COM de salida. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Atributos públicos</h2></td></tr>
+<tr class="memitem:a5626d164212b5550413ca13ae180c88d" id="r_a5626d164212b5550413ca13ae180c88d"><td class="memItemLeft">ID3D11Texture2D *&#160;</td><td class="memItemRight"><a class="el" href="#a5626d164212b5550413ca13ae180c88d">m_texture</a> = nullptr</td></tr>
+<tr class="memdesc:a5626d164212b5550413ca13ae180c88d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recurso base de textura residente en GPU.  <br /></td></tr>
+<tr class="memitem:a4c75eb8a831e6713ce3941ca838b7479" id="r_a4c75eb8a831e6713ce3941ca838b7479"><td class="memItemLeft">ID3D11ShaderResourceView *&#160;</td><td class="memItemRight"><a class="el" href="#a4c75eb8a831e6713ce3941ca838b7479">m_textureFromImg</a> = nullptr</td></tr>
+<tr class="memdesc:a4c75eb8a831e6713ce3941ca838b7479"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vista de la textura como recurso de shader.  <br /></td></tr>
+<tr class="memitem:ac8451580e2db653062eeae448e145698" id="r_ac8451580e2db653062eeae448e145698"><td class="memItemLeft"><a id="ac8451580e2db653062eeae448e145698" name="ac8451580e2db653062eeae448e145698"></a>
+std::string&#160;</td><td class="memItemRight"><b>m_textureName</b></td></tr>
+<tr class="memdesc:ac8451580e2db653062eeae448e145698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre o ruta de la textura (si proviene de archivo). <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Encapsula una textura 2D en Direct3D 11, incluyendo su recurso y vista como Shader Resource. </p>
+<p>La clase mantiene una referencia al recurso <code>ID3D11Texture2D</code> y, cuando existe, una vista <code>ID3D11ShaderResourceView</code> para enlazarlo a los shaders.</p>
+<p>Puede crear texturas vacías en memoria y define una API para carga desde imagen y cubemaps; algunas de esas operaciones continúan sin implementación en este código. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentación de constructores y destructores</h2>
+<a id="afa644ef5e703fd06dbf2fc463e8666f4" name="afa644ef5e703fd06dbf2fc463e8666f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa644ef5e703fd06dbf2fc463e8666f4">&#9670;&#160;</a></span>~Texture2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Texture2D::~Texture2D </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Libera el recurso y la vista asociados a la textura. </p>
+<p>Destructor; libera el recurso y la vista de textura. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
+<a id="a050f4512ad176c5a46d6a10733dc4a8b" name="a050f4512ad176c5a46d6a10733dc4a8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a050f4512ad176c5a46d6a10733dc4a8b">&#9670;&#160;</a></span>CreateCubemap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT Texture2D::CreateCubemap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device.html">Device</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_device_context.html">DeviceContext</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>deviceContext</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; std::string, 6 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>facePaths</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>generateMips</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea una textura cubemap a partir de seis imágenes, una por cara. </p>
+<p>Construye un cubemap usando seis archivos de imagen.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo que creará los recursos. </td></tr>
+    <tr><td class="paramname">deviceContext</td><td>Contexto utilizado para operaciones de copia o generación de mipmaps. </td></tr>
+    <tr><td class="paramname">facePaths</td><td>Rutas de las seis caras del cubemap. </td></tr>
+    <tr><td class="paramname">generateMips</td><td>Indica si se solicita generar niveles mip. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> en la implementación proporcionada. </dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>La creación de cubemaps todavía no está implementada.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">deviceContext</td><td>Contexto inmediato de Direct3D 11. </td></tr>
+    <tr><td class="paramname">facePaths</td><td>Rutas de las seis caras. </td></tr>
+    <tr><td class="paramname">generateMips</td><td>Indica si se deben generar niveles mip. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> porque la creación de cubemaps está pendiente. </dd></dl>
+
+</div>
+</div>
+<a id="a52e4343a19d019ed95a991140402a77a" name="a52e4343a19d019ed95a991140402a77a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52e4343a19d019ed95a991140402a77a">&#9670;&#160;</a></span>CreateCubemapFaceSRV()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ID3D11ShaderResourceView * Texture2D::CreateCubemapFaceSRV </td>
+          <td>(</td>
+          <td class="paramtype">ID3D11Device *</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ID3D11Texture2D *</td>          <td class="paramname"><span class="paramname"><em>cubemapTex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DXGI_FORMAT</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>faceIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>mipLevels</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Crea una vista SRV que expone una sola cara de una textura tipo cubemap. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">cubemapTex</td><td>Recurso de textura que contiene las seis caras. </td></tr>
+    <tr><td class="paramname">format</td><td>Formato DXGI de la vista. </td></tr>
+    <tr><td class="paramname">faceIndex</td><td>Índice de la cara dentro del arreglo de slices. </td></tr>
+    <tr><td class="paramname">mipLevels</td><td>Cantidad de niveles mip incluidos en la vista. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero a la vista creada o <code>nullptr</code> si falla la creación. </dd></dl>
+<dl class="section pre"><dt>Precondición</dt><dd><code class="param">device</code> y <code class="param">cubemapTex</code> deben ser punteros válidos. </dd></dl>
+
+</div>
+</div>
+<a id="ae9a9a04a7133c0ccdf273a6374995fde" name="ae9a9a04a7133c0ccdf273a6374995fde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9a9a04a7133c0ccdf273a6374995fde">&#9670;&#160;</a></span>destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Texture2D::destroy </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera los recursos de la textura. </p>
+<p>Libera tanto el recurso de textura como su vista SRV.</p>
+<p>Libera tanto el recurso de textura (<code>ID3D11Texture2D</code>) como su <code>ShaderResourceView</code> asociado.</p>
+<dl class="section post"><dt>Postcondición</dt><dd><code>m_texture</code> == nullptr y <code>m_textureFromImg</code> == nullptr.</dd>
+<dd>
+Los punteros <code>m_texture</code> y <code>m_textureFromImg</code> quedan en <code>nullptr</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a6a72b26f07d3ee9036517540d5f638e1" name="a6a72b26f07d3ee9036517540d5f638e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a72b26f07d3ee9036517540d5f638e1">&#9670;&#160;</a></span>init() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT Texture2D::init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device.html">Device</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>textureName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_prerequisites_8h.html#ab8685fb7f8f0003664786f0e1e04f65a">ExtensionType</a></td>          <td class="paramname"><span class="paramname"><em>extensionType</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa una textura cargada desde archivo. </p>
+<p>Interpreta el tipo de archivo y delega la carga de texturas PNG/JPG.</p>
+<p>Crea un recurso de textura a partir de un archivo de imagen y genera su <code>ShaderResourceView</code> correspondiente para ser usado en shaders.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo con el que se creará la textura. </td></tr>
+    <tr><td class="paramname">textureName</td><td>Nombre o ruta del archivo de textura. </td></tr>
+    <tr><td class="paramname">extensionType</td><td>Tipo de extensión de archivo (ej. PNG, JPG, DDS). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código <code>HRESULT</code> de la operación. Actualmente las rutas PNG y JPG devuelven <code>E_NOTIMPL</code> por la función auxiliar pendiente.</dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>Los casos PNG y JPG llaman a <code>InitTextureFromImage</code>. El caso DDS no realiza una carga en la implementación actual; además, <code>InitTextureFromImage</code> retorna <code>E_NOTIMPL</code> en el código proporcionado, por lo que la carga de imágenes está pendiente.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">textureName</td><td>Nombre o ruta base de la textura, sin extensión añadida por este método. </td></tr>
+    <tr><td class="paramname">extensionType</td><td>Tipo de archivo indicado por <code><a class="el" href="_prerequisites_8h.html#ab8685fb7f8f0003664786f0e1e04f65a" title="Tipos de archivo de textura reconocidos por la interfaz de texturas.">ExtensionType</a></code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código <code>HRESULT</code> de la operación. </dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>DDS no ejecuta una ruta de carga en esta implementación. La función auxiliar de carga de imagen devuelve actualmente <code>E_NOTIMPL</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a1e27b3e3b23f60afdbac8ced31b3ff50" name="a1e27b3e3b23f60afdbac8ced31b3ff50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e27b3e3b23f60afdbac8ced31b3ff50">&#9670;&#160;</a></span>init() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT Texture2D::init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device.html">Device</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_texture2_d.html">Texture2D</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>textureRef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DXGI_FORMAT</td>          <td class="paramname"><span class="paramname"><em>format</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa una textura a partir de otra existente. </p>
+<p>Inicializa una textura a partir de otra con un formato distinto.</p>
+<p>Crea una nueva textura basada en la descripción de <code class="param">textureRef</code>, con un formato diferente.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo con el que se creará la textura. </td></tr>
+    <tr><td class="paramname">textureRef</td><td>Referencia a otra textura existente. </td></tr>
+    <tr><td class="paramname">format</td><td>Nuevo formato DXGI de la textura. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> en la implementación actual. </dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>La copia/conversión de una textura existente aún no está implementada.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">textureRef</td><td>Textura de referencia. </td></tr>
+    <tr><td class="paramname">format</td><td>Formato DXGI solicitado. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> porque la operación aún no está implementada. </dd></dl>
+
+</div>
+</div>
+<a id="a9565b0aafa15963e6e1e6d9cb58f0bcb" name="a9565b0aafa15963e6e1e6d9cb58f0bcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9565b0aafa15963e6e1e6d9cb58f0bcb">&#9670;&#160;</a></span>init() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT Texture2D::init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device.html">Device</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DXGI_FORMAT</td>          <td class="paramname"><span class="paramname"><em>Format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>BindFlags</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>sampleCount</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>qualityLevels</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa una textura creada desde memoria. </p>
+<p>Crea una textura 2D vacía con las dimensiones y formato solicitados.</p>
+<p>Crea un recurso de textura 2D vacío con un tamaño y formato especificados. Útil para render targets, depth buffers o texturas dinámicas.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo con el que se creará la textura. </td></tr>
+    <tr><td class="paramname">width</td><td>Ancho de la textura en píxeles. </td></tr>
+    <tr><td class="paramname">height</td><td>Alto de la textura en píxeles. </td></tr>
+    <tr><td class="paramname">Format</td><td>Formato DXGI de la textura (ej. DXGI_FORMAT_R8G8B8A8_UNORM). </td></tr>
+    <tr><td class="paramname">BindFlags</td><td>Banderas de enlace (ej. <code>D3D11_BIND_SHADER_RESOURCE</code>, <code>D3D11_BIND_RENDER_TARGET</code>). </td></tr>
+    <tr><td class="paramname">sampleCount</td><td>Número de muestras para MSAA (por defecto 1 = sin MSAA). </td></tr>
+    <tr><td class="paramname">qualityLevels</td><td>Niveles de calidad soportados para MSAA. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>S_OK</code> si fue exitoso; código <code>HRESULT</code> en caso contrario.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">width</td><td>Ancho en píxeles. </td></tr>
+    <tr><td class="paramname">height</td><td>Alto en píxeles. </td></tr>
+    <tr><td class="paramname">Format</td><td>Formato DXGI del recurso. </td></tr>
+    <tr><td class="paramname">BindFlags</td><td>Banderas de enlace del recurso. </td></tr>
+    <tr><td class="paramname">sampleCount</td><td>Cantidad de muestras por píxel. </td></tr>
+    <tr><td class="paramname">qualityLevels</td><td>Nivel de calidad de muestreo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>S_OK</code> si se crea la textura; de lo contrario, código <code>HRESULT</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a8fafcbf99748c8f1920c3c8eb95f0d0f" name="a8fafcbf99748c8f1920c3c8eb95f0d0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fafcbf99748c8f1920c3c8eb95f0d0f">&#9670;&#160;</a></span>InitTextureFromImage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT Texture2D::InitTextureFromImage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device.html">Device</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>device</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>fullPath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_texture2_d.html">Texture2D</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>texture</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga una imagen desde disco y prepara el recurso de textura correspondiente. </p>
+<p>Carga una imagen desde una ruta y la convierte en recurso de textura.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">fullPath</td><td>Ruta completa del archivo de imagen. </td></tr>
+    <tr><td class="paramname">texture</td><td>Objeto que recibirá el recurso cargado. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> en la implementación proporcionada. </dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>La función está declarada, pero su cuerpo actual no realiza la carga.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Dispositivo de Direct3D 11. </td></tr>
+    <tr><td class="paramname">fullPath</td><td>Ruta del archivo. </td></tr>
+    <tr><td class="paramname">texture</td><td>Textura que debería recibir los recursos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>E_NOTIMPL</code> porque la carga no está implementada en este archivo. </dd></dl>
+
+</div>
+</div>
+<a id="a02b7f5952af042238837d4eab7eecab1" name="a02b7f5952af042238837d4eab7eecab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02b7f5952af042238837d4eab7eecab1">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Texture2D::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_device_context.html">DeviceContext</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>deviceContext</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>StartSlot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>NumViews</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Asigna la textura al pipeline de render. </p>
+<p>Enlaza la vista de textura al Pixel Shader.</p>
+<p>Llama a <code>PSSetShaderResources</code> para establecer la textura como recurso de shader en la etapa de Pixel Shader.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deviceContext</td><td>Contexto donde se aplicará la textura. </td></tr>
+    <tr><td class="paramname">StartSlot</td><td>Slot inicial en el que se vinculará la textura. </td></tr>
+    <tr><td class="paramname">NumViews</td><td>Número de vistas de recurso a asignar (normalmente 1).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondición</dt><dd><code>m_textureFromImg</code> debe haberse creado con <a class="el" href="#a6a72b26f07d3ee9036517540d5f638e1" title="Inicializa una textura cargada desde archivo.">init()</a>.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deviceContext</td><td>Contexto inmediato donde se realizará el enlace. </td></tr>
+    <tr><td class="paramname">StartSlot</td><td>Slot inicial de recursos. </td></tr>
+    <tr><td class="paramname">NumViews</td><td>Cantidad de vistas que se asignarán. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de datos miembro</h2>
+<a id="a5626d164212b5550413ca13ae180c88d" name="a5626d164212b5550413ca13ae180c88d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5626d164212b5550413ca13ae180c88d">&#9670;&#160;</a></span>m_texture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ID3D11Texture2D* Texture2D::m_texture = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recurso base de textura residente en GPU. </p>
+<dl class="section note"><dt>Nota</dt><dd>La clase libera esta referencia en <code><a class="el" href="#ae9a9a04a7133c0ccdf273a6374995fde" title="Libera los recursos de la textura.">destroy()</a></code>. </dd></dl>
+
+</div>
+</div>
+<a id="a4c75eb8a831e6713ce3941ca838b7479" name="a4c75eb8a831e6713ce3941ca838b7479"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c75eb8a831e6713ce3941ca838b7479">&#9670;&#160;</a></span>m_textureFromImg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ID3D11ShaderResourceView* Texture2D::m_textureFromImg = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Vista de la textura como recurso de shader. </p>
+<p>Permite acceder a la textura desde Pixel Shader u otros shaders. </p>
+
+</div>
+</div>
+<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<li>TocinoEngine/Engine/include/rendering/<a class="el" href="_texture2_d_8h_source.html">Texture2D.h</a></li>
+<li>TocinoEngine/Engine/source/rendering/<a class="el" href="_texture2_d_8cpp.html">Texture2D.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_texture2_d.html">Texture2D</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

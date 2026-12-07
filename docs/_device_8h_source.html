@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TocinoEngine: Archivo de código fuente TocinoEngine/Engine/include/rendering/Device.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TocinoEngine
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_device_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Device.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_device_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="_prerequisites_8h.html">Engine/Prerequisites.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_device.html">   15</a></span><span class="keyword">class</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <a class="code hl_function" href="class_device.html#aeedac8c21921d1379d33ffc0e72a7b07">Device</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_device.html#aeedac8c21921d1379d33ffc0e72a7b07">   19</a></span>    <a class="code hl_function" href="class_device.html#aeedac8c21921d1379d33ffc0e72a7b07">Device</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="class_device.html#aeedac8c21921d1379d33ffc0e72a7b07">~Device</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_device.html#aa563dc9fbfc6f57be78d9e8ba612a388">   30</a></span>        <a class="code hl_function" href="class_device.html#aa563dc9fbfc6f57be78d9e8ba612a388">init</a>();</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <a class="code hl_function" href="class_device.html#af77aedabe775340d3ef3b77fd35d81ca">destroy</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    ID3D11Device*</div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_device.html#a5a8f488c1070f5a8b7274872b0526d22">   44</a></span>        <a class="code hl_function" href="class_device.html#a5a8f488c1070f5a8b7274872b0526d22">getDevice</a>() const noexcept</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">return</span> m_device;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    ID3D11Device**</div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="class_device.html#a3b7759b36a9fafa76459ad41e28d2be6">   54</a></span>        <a class="code hl_function" href="class_device.html#a3b7759b36a9fafa76459ad41e28d2be6">getDeviceAddress</a>() noexcept</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">return</span> &amp;m_device;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    HRESULT</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        CreateRenderTargetView(ID3D11Resource* pResource,</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            <span class="keyword">const</span> D3D11_RENDER_TARGET_VIEW_DESC* pDesc,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            ID3D11RenderTargetView** ppRTView);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    HRESULT</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        CreateTexture2D(<span class="keyword">const</span> D3D11_TEXTURE2D_DESC* pDesc,</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <span class="keyword">const</span> D3D11_SUBRESOURCE_DATA* pInitialData,</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            ID3D11Texture2D** ppTexture2D);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    HRESULT</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        CreateDepthStencilView(ID3D11Resource* pResource,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            D3D11_DEPTH_STENCIL_VIEW_DESC* pDesc,</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            ID3D11DepthStencilView** ppDepthStencilView);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    HRESULT</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        CreateVertexShader(<span class="keyword">const</span> <span class="keywordtype">void</span>* pShaderBytecode,</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> BytecodeLength,</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            ID3D11ClassLinkage* pClassLinkage,</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            ID3D11VertexShader** ppVertexShader);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    HRESULT</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        CreatePixelShader(<span class="keyword">const</span> <span class="keywordtype">void</span>* pShaderBytecode,</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> BytecodeLength,</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            ID3D11ClassLinkage* pClassLinkage,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            ID3D11PixelShader** ppPixelShader);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    HRESULT</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        CreateInputLayout(<span class="keyword">const</span> D3D11_INPUT_ELEMENT_DESC* pInputElementDescs,</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> NumElements,</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            <span class="keyword">const</span> <span class="keywordtype">void</span>* pShaderBytecodeWithInputSignature,</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> BytecodeLength,</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            ID3D11InputLayout** ppInputLayout);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    HRESULT</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        CreateBuffer(<span class="keyword">const</span> D3D11_BUFFER_DESC* pDesc,</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            <span class="keyword">const</span> D3D11_SUBRESOURCE_DATA* pInitialData,</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            ID3D11Buffer** ppBuffer);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    HRESULT</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        CreateRasterizerState(<span class="keyword">const</span> D3D11_RASTERIZER_DESC* pRasterizerDesc,</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            ID3D11RasterizerState** ppRasterizerState);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    ID3D11Device* m_device = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    D3D_FEATURE_LEVEL* m_featureLevels = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>};</div>
+</div>
+<div class="ttc" id="a_prerequisites_8h_html"><div class="ttname"><a href="_prerequisites_8h.html">Prerequisites.h</a></div><div class="ttdoc">Incluye dependencias comunes y declara tipos, macros y funciones compartidas por el motor.</div></div>
+<div class="ttc" id="aclass_device_html_a3b7759b36a9fafa76459ad41e28d2be6"><div class="ttname"><a href="class_device.html#a3b7759b36a9fafa76459ad41e28d2be6">Device::getDeviceAddress</a></div><div class="ttdeci">ID3D11Device ** getDeviceAddress() noexcept</div><div class="ttdoc">Obtiene la dirección del puntero interno para funciones COM de salida.</div><div class="ttdef"><b>Definición</b> Device.h:54</div></div>
+<div class="ttc" id="aclass_device_html_a5a8f488c1070f5a8b7274872b0526d22"><div class="ttname"><a href="class_device.html#a5a8f488c1070f5a8b7274872b0526d22">Device::getDevice</a></div><div class="ttdeci">ID3D11Device * getDevice() const noexcept</div><div class="ttdoc">Obtiene el puntero al dispositivo sin transferir su propiedad.</div><div class="ttdef"><b>Definición</b> Device.h:44</div></div>
+<div class="ttc" id="aclass_device_html_aa563dc9fbfc6f57be78d9e8ba612a388"><div class="ttname"><a href="class_device.html#aa563dc9fbfc6f57be78d9e8ba612a388">Device::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">Inicializa el dispositivo Direct3D 11.</div></div>
+<div class="ttc" id="aclass_device_html_aeedac8c21921d1379d33ffc0e72a7b07"><div class="ttname"><a href="class_device.html#aeedac8c21921d1379d33ffc0e72a7b07">Device::Device</a></div><div class="ttdeci">Device()=default</div><div class="ttdoc">Construye un envoltorio sin un dispositivo asociado.</div></div>
+<div class="ttc" id="aclass_device_html_af77aedabe775340d3ef3b77fd35d81ca"><div class="ttname"><a href="class_device.html#af77aedabe775340d3ef3b77fd35d81ca">Device::destroy</a></div><div class="ttdeci">void destroy()</div><div class="ttdoc">Libera la referencia COM al dispositivo.</div><div class="ttdef"><b>Definición</b> Device.cpp:19</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>TocinoEngine</b></li><li class="navelem"><b>Engine</b></li><li class="navelem"><b>include</b></li><li class="navelem"><b>rendering</b></li><li class="navelem"><a href="_device_8h.html">Device.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
